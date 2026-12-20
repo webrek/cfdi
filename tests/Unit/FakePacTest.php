@@ -17,6 +17,7 @@ class FakePacTest extends TestCase
         );
         $this->assertSame('<cfdi:Comprobante/>', $result->xml);
         $this->assertSame(['driver' => 'fake'], $result->raw);
+        $this->assertTrue($result->simulated);
     }
 
     public function test_each_stamp_gets_a_distinct_uuid(): void

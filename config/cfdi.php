@@ -27,11 +27,15 @@ return [
     |
     | The class that stamps a sealed CFDI. It must implement
     | Webrek\Cfdi\Contracts\Pac. The default is a fake for local development;
-    | point it at your provider's driver in production.
+    | point it at your provider's driver in production. SimulatedPac drivers
+    | are rejected outside local/testing unless simulation is explicitly enabled.
     |
     */
 
     'pac' => env('CFDI_PAC', FakePac::class),
+
+    // This permits non-fiscal simulation; it does not make a fake timbre valid.
+    'allow_simulation' => env('CFDI_ALLOW_SIMULATION', false),
 
     /*
     |--------------------------------------------------------------------------

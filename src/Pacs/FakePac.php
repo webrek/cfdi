@@ -2,7 +2,7 @@
 
 namespace Webrek\Cfdi\Pacs;
 
-use Webrek\Cfdi\Contracts\Pac;
+use Webrek\Cfdi\Contracts\SimulatedPac;
 use Webrek\Cfdi\StampResult;
 
 /**
@@ -11,11 +11,11 @@ use Webrek\Cfdi\StampResult;
  * stamping flow without contacting a real provider. It does NOT add a valid
  * Timbre Fiscal Digital — the result is not fiscally valid.
  */
-final class FakePac implements Pac
+final class FakePac implements SimulatedPac
 {
     public function stamp(string $sealedXml): StampResult
     {
-        return new StampResult($this->uuid(), $sealedXml, ['driver' => 'fake']);
+        return new StampResult($this->uuid(), $sealedXml, ['driver' => 'fake'], simulated: true);
     }
 
     private function uuid(): string
