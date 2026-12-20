@@ -3,8 +3,9 @@
 namespace Webrek\Cfdi;
 
 /**
- * The outcome of a timbrado: the fiscal UUID (folio fiscal) and the stamped
- * XML returned by the PAC.
+ * The outcome returned by a PAC. A simulated result is not a fiscal timbre.
+ * A non-simulated result still depends on the configured provider's contract;
+ * this value object does not independently certify fiscal validity.
  */
 final class StampResult
 {
@@ -15,5 +16,6 @@ final class StampResult
         public readonly string $uuid,
         public readonly string $xml,
         public readonly array $raw = [],
+        public readonly bool $simulated = false,
     ) {}
 }

@@ -65,7 +65,7 @@ php artisan vendor:publish --tag=cfdi-config
 CFDI_CSD_CER=/ruta/csd.cer
 CFDI_CSD_KEY=/ruta/csd.key
 CFDI_CSD_PASSWORD=...
-CFDI_PAC=App\Cfdi\MiPac          # tu driver de PAC (por defecto: el falso)
+CFDI_PAC=App\Cfdi\MiPac          # obligatorio para timbrado real
 CFDI_XSLT_CACHE=/ruta/persistente # caché de los XSLT del SAT
 ```
 
@@ -101,6 +101,21 @@ final class MiPac implements Pac
 
 `Webrek\Cfdi\Pacs\FakePac` (el default) devuelve el XML sellado con un UUID
 generado, para que tus pruebas ejerciten el flujo sin contactar a un PAC real.
+Su resultado incluye `$resultado->simulated === true` y **no tiene validez
+fiscal**. Fuera de los entornos Laravel `local` y `testing`, el proveedor rechaza
+los drivers que implementan `Contracts\SimulatedPac` (incluido `FakePac`).
+Configura tu PAC real antes de desplegar. Para una simulación intencional en otro
+entorno puedes definir `CFDI_ALLOW_SIMULATION=true`; esa opción no convierte el
+resultado simulado en un timbre válido.
+
+Al actualizar, revisa también la configuración que ya publicaste en tu
+aplicación y regenera su caché de configuración. La comprobación se ejecuta
+aunque tu archivo de configuración antiguo todavía seleccione `FakePac`.
+Los drivers de simulación personalizados deben implementar `SimulatedPac` y
+devolver `new StampResult(..., simulated: true)`. Los PAC existentes pueden
+seguir usando el constructor de tres argumentos. Un valor `simulated=false`
+identifica un resultado que el proveedor presenta como real; esta propiedad
+no sustituye la validación de negocio del proveedor.
 
 ## La cadena de origen (XSLT del SAT)
 

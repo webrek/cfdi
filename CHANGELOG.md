@@ -6,6 +6,19 @@ adhiere a [Versionado Semántico](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Rechazar PACs de simulación fuera de `local`/`testing` salvo habilitación
+  explícita con `CFDI_ALLOW_SIMULATION=true`, incluso con configuración
+  publicada anterior. Configurar un PAC real antes de actualizar producción.
+
+### Added
+
+- Contrato `SimulatedPac` y propiedad `StampResult::$simulated` para identificar
+  resultados no fiscales sin romper el constructor de proveedores existentes.
+- Regresiones de configuración productiva, opt-in de simulación y proveedores
+  personalizados.
+
 ## [1.0.0] - 2026-06-29
 
 ### Added
